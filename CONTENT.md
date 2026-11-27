@@ -66,10 +66,13 @@ Also shown at the bottom of the About page.
 **Heading:**
 My Network
 
-**Logos** (in date order, each opens the company's website in a new tab):
-1. Vantage UAV, https://vantage-uav.co.uk
-2. TEKEVER, https://tekever.com
-3. Survey Air, https://surveyair.co.uk
+**Logos** (alphabetical, in a slowly moving carousel that pauses on hover, highlights the hovered logo and can be dragged or flicked; each opens the website in a new tab):
+1. ARPAS-UK, https://arpas.uk/
+2. HireDronePilot, https://hiredronepilot.uk/pilots/ewan-allen-cottingham/
+3. Skyports Drone Services, https://skyports.net/
+4. Survey Air, https://surveyair.co.uk/
+5. TEKEVER, https://www.tekever.com/
+6. Vantage UAV, https://www.vantageuav.com/
 
 > Note: The Vantage UAV logo has been recoloured from white to navy (#002060) so it shows on a light background. Replace with an official dark version if one is supplied.
 
