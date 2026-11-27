@@ -66,7 +66,7 @@ Also shown at the bottom of the About page.
 **Heading:**
 My Network
 
-**Logos** (alphabetical, in a slowly moving carousel that pauses on hover; each opens the website in a new tab):
+**Logos** (alphabetical, in a slowly moving carousel that pauses on hover, highlights the hovered logo and can be dragged or flicked; each opens the website in a new tab):
 1. ARPAS-UK, https://arpas.uk/
 2. HireDronePilot, https://hiredronepilot.uk/pilots/ewan-allen-cottingham/
 3. Skyports Drone Services, https://skyports.net/

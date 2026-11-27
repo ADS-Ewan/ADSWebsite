@@ -194,25 +194,29 @@ a { color: inherit; }
 .offer-text p { margin: 0 0 24px; max-width: 60ch; font-size: var(--step-1); line-height: 1.55; font-weight: 500; }
 
 /* My Network: logo carousel. The list is repeated (the copy is hidden from screen readers)
-   and both slide left together, so the loop is seamless. Pauses while the mouse is over it or a
-   logo has keyboard focus. With reduced motion turned on it becomes a still, wrapped row. */
+   and main.js slides both left together, so the loop is seamless. It pauses while the mouse is
+   over it, can be dragged or flicked, and slides a hovered logo clear of the faded edges.
+   With reduced motion turned on it becomes a still, wrapped row. */
 .network-section--white { background: var(--white); color: var(--ink); }
 .network-section--white :focus-visible { outline-color: var(--slate); }
 .network-carousel {
-  display: flex; overflow: hidden; padding: 12px 0;
+  display: flex; overflow: hidden; padding: 16px 0;
+  cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
           mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
 }
+.network-carousel.is-dragging { cursor: grabbing; }
 .network {
   list-style: none; margin: 0; padding: 0; flex: none;
   display: flex; align-items: center;
-  animation: network-scroll 45s linear infinite;
+  transform: translate3d(var(--x, 0px), 0, 0);
 }
-.network li { flex: none; padding: 0 40px; }
-.network-carousel:hover .network, .network-carousel:focus-within .network { animation-play-state: paused; }
-@keyframes network-scroll { to { transform: translateX(-100%); } }
-.network a { display: block; padding: 8px; border-radius: 8px; transition: transform .15s ease; }
-.network a:hover { transform: scale(1.06); }
+.network li { flex: none; padding: 0 40px; transition: scale .3s cubic-bezier(.2, .8, .2, 1.15), opacity .3s ease; }
+.network a { display: block; padding: 8px; border-radius: 8px; -webkit-user-drag: none; }
+.network img { -webkit-user-drag: none; pointer-events: none; }
+/* Hovered logo grows, the others fade back slightly (main.js sets .is-active, mouse only, not while dragging) */
+.network-carousel.has-active:not(.is-dragging) li { opacity: .5; scale: .94; }
+.network-carousel.has-active:not(.is-dragging) li.is-active { opacity: 1; scale: 1.12; }
 .network img { width: auto; height: calc(var(--h, 56px) * var(--k, 1)); max-width: none; object-fit: contain; }
 /* Heights tuned so each logo looks a similar size */
 .network .logo--arpas { --h: 58px; }
@@ -223,7 +227,8 @@ a { color: inherit; }
 .network .logo--vantage { --h: 44px; }
 @media (prefers-reduced-motion: reduce) {
   .network-carousel { -webkit-mask-image: none; mask-image: none; }
-  .network { animation: none; flex: 1; flex-wrap: wrap; justify-content: center; gap: 28px 0; }
+  .network-carousel { cursor: auto; }
+  .network { transform: none; flex: 1; flex-wrap: wrap; justify-content: center; gap: 28px 0; }
   .network--copy { display: none; }
 }
 
